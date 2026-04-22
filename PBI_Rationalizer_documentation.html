@@ -1,0 +1,792 @@
+< !DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Power BI Rationalizer — Technical Documentation</title><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --primary: #0050C1;
+    --primary-light: #e8f0fe;
+    --accent: #1a3a5c;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --code-bg: #1e293b;
+    --eliminate: #dc2626;
+    --review: #d97706;
+    --keep: #16a34a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    background: white;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* Cover Page */
+.cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+    background: #fcfcfc;
+    color: var(--text);
+    margin: -40px -40px 40px -40px;
+    padding: 60px;
+}
+
+.hero-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 850px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+}
+
+.cover-badge {
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+.cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.cover h1 span {
+    color: var(--primary);
+}
+
+.cover p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cover-meta div {
+    padding: 20px 10px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    background: var(--surface);
+}
+
+.cover-meta div:last-child {
+    border-right: none;
+}
+
+.cover-meta label {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px;
+    color: var(--primary);
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.cover-meta span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    margin: 0 auto 40px;
+    border-radius: 2px;
+}
+
+/* TOC */
+.toc-page {
+    page-break-after: always;
+    padding-bottom: 40px;
+}
+
+.toc-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+}
+
+.toc-section {
+    margin-bottom: 10px;
+}
+
+.toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--border);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.toc-item:hover {
+    color: var(--primary);
+}
+
+.toc-item.level1 {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    padding-top: 14px;
+    border-bottom: none;
+}
+
+.toc-item.level2 {
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.toc-num {
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 24px;
+}
+
+/* Sections */
+h1.section-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 48px 0 6px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+    page-break-before: always;
+}
+
+h1.section-title:first-of-type {
+    page-break-before: avoid;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 36px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+}
+
+h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 24px 0 8px;
+}
+
+h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 6px;
+}
+
+p {
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+/* Callout boxes */
+.callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 12.5px;
+    border-left: 4px solid;
+}
+
+.callout.info {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+
+.callout.warning {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.callout.success {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    color: #14532d;
+}
+
+.callout.danger {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.callout strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th {
+    background: var(--accent);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: #334155;
+}
+
+tr:nth-child(even) td {
+    background: var(--surface);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Code */
+pre {
+    background: var(--code-bg);
+    color: #e2e8f0;
+    padding: 18px 20px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9;
+    color: #0050C1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+/* Lists */
+ul,
+ol {
+    padding-left: 22px;
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+li {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+li strong {
+    color: var(--text);
+}
+
+/* Verdict badges */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge.eliminate {
+    background: #fef2f2;
+    color: var(--eliminate);
+    border: 1px solid #fecaca;
+}
+
+.badge.review {
+    background: #fffbeb;
+    color: var(--review);
+    border: 1px solid #fde68a;
+}
+
+.badge.keep {
+    background: #f0fdf4;
+    color: var(--keep);
+    border: 1px solid #bbf7d0;
+}
+
+.badge.admin {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+/* Architecture diagram */
+.arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre;
+}
+
+/* Section number chip */
+.section-chip {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Flow steps */
+.flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+}
+
+.flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    position: relative;
+}
+
+.flow-step:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.flow-step:last-child {
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+}
+
+.flow-num {
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.flow-content strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+
+.flow-content span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Priority table variant */
+.priority-row td:first-child {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Page break hints */
+.page-break {
+    page-break-before: always;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+}
+
+@media print {
+    body {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .cover {
+        margin: 0;
+        min-height: 100vh;
+        padding: 80px 60px;
+    }
+
+    pre {
+        page-break-inside: avoid;
+    }
+
+    table {
+        page-break-inside: avoid;
+    }
+
+    h1.section-title {
+        page-break-before: always;
+    }
+
+    h2 {
+        page-break-after: avoid;
+    }
+}
+
+</style></head><body>< !-- ═══════════════════════════════════════ COVER PAGE ═══════════════════════════════════════ --><div class="cover"><div class="hero-section"><div class="cover-badge">Technical Documentation</div><h1>Power BI <span>Rationalizer</span></h1><div class="divider"></div><p>A comprehensive governance and analytics platform for Power BI tenant administrators — enabling data-driven identification of stale reports,
+duplicate content,
+and workspace access auditing across your Microsoft Fabric environment.</p></div><div class="cover-meta"><div><label>Version</label><span>1.0 (April 2026)</span></div><div><label>Platform</label><span>React+FastAPI</span></div><div><label>Prepared by</label><span>Sigmoid Analytics</span></div><div><label>Classification</label><span>Internal / Confidential</span></div></div></div>< !-- ═══════════════════════════════════════ TABLE OF CONTENTS ═══════════════════════════════════════ --><div class="toc-page"><div class="toc-title">Table of Contents</div><div class="toc-section"><div class="toc-item level1"><span>1. Executive Summary</span></div><div class="toc-item level2"><span>1.1 Problem Statement</span></div><div class="toc-item level2"><span>1.2 Solution Overview</span></div><div class="toc-item level2"><span>1.3 Key Capabilities</span></div></div><div class="toc-section"><div class="toc-item level1"><span>2. System Architecture</span></div><div class="toc-item level2"><span>2.1 High-Level Architecture</span></div><div class="toc-item level2"><span>2.2 Project Structure</span></div><div class="toc-item level2"><span>2.3 Technology Stack</span></div><div class="toc-item level2"><span>2.4 Data Flow Diagram</span></div></div><div class="toc-section"><div class="toc-item level1"><span>3. Authentication & Permissions</span></div><div class="toc-item level2"><span>3.1 Azure Service Principal Setup</span></div><div class="toc-item level2"><span>3.2 Required Permissions Matrix</span></div><div class="toc-item level2"><span>3.3 Credential Management</span></div></div><div class="toc-section"><div class="toc-item level1"><span>4. Module 1 — Workspace Rationalizer</span></div><div class="toc-item level2"><span>4.1 Overview & User Flow</span></div><div class="toc-item level2"><span>4.2 Data Fetching Pipeline</span></div><div class="toc-item level2"><span>4.3 The Elimination Engine</span></div><div class="toc-item level2"><span>4.4 Report Owner Detection</span></div><div class="toc-item level2"><span>4.5 Workspace Access Summary</span></div><div class="toc-item level2"><span>4.6 Dashboard & Visualizations</span></div></div><div class="toc-section"><div class="toc-item level1"><span>5. Module 2 — Report Metadata Analyzer</span></div><div class="toc-item level2"><span>5.1 Overview</span></div><div class="toc-item level2"><span>5.2 The 11 Metadata Sheets</span></div><div class="toc-item level2"><span>5.3 Complexity Scoring Engine</span></div><div class="toc-item level2"><span>5.4 Excel-Style Viewer</span></div></div><div class="toc-section"><div class="toc-item level1"><span>6. Backend API Reference</span></div><div class="toc-item level2"><span>6.1 Workspace Endpoints</span></div><div class="toc-item level2"><span>6.2 Analysis Endpoints</span></div><div class="toc-item level2"><span>6.3 Export Endpoints</span></div><div class="toc-item level2"><span>6.4 Upload Endpoints</span></div><div class="toc-item level2"><span>6.5 Request / Response Models</span></div></div><div class="toc-section"><div class="toc-item level1"><span>7. Power BI REST API Integration</span></div><div class="toc-item level2"><span>7.1 Endpoints Used</span></div><div class="toc-item level2"><span>7.2 Concurrency Strategy</span></div><div class="toc-item level2"><span>7.3 Retry & Rate Limit Handling</span></div></div><div class="toc-section"><div class="toc-item level1"><span>8. Deployment</span></div><div class="toc-item level2"><span>8.1 Docker Compose</span></div><div class="toc-item level2"><span>8.2 Manual Setup</span></div><div class="toc-item level2"><span>8.3 Environment Configuration</span></div></div><div class="toc-section"><div class="toc-item level1"><span>9. Demo / Sample Mode</span></div><div class="toc-item level2"><span>9.1 Generated Data Structure</span></div></div><div class="toc-section"><div class="toc-item level1"><span>10. Known Limitations & Future Roadmap</span></div></div></div>< !-- ═══════════════════════════════════════ SECTION 1 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">1</span>Executive Summary</h1><h2>1.1 Problem Statement</h2><p>Large organisations using Microsoft Power BI at scale commonly encounter a phenomenon known as <strong>Report Sprawl</strong>: an uncontrolled proliferation of Power BI reports,
+dashboards,
+and datasets across workspaces. This creates several operational challenges:</p><ul><li><strong>Wasted licensing costs</strong>— Premium/Fabric capacity consumed by reports no one views</li><li><strong>Governance blind spots</strong>— No visibility into who owns what,
+or who has access</li><li><strong>Stale data risks</strong>— Reports with broken refresh schedules serving outdated information</li><li><strong>Duplicate content</strong>— Multiple variants of the same report causing confusion</li><li><strong>Audit failures</strong>— Inability to produce a clean inventory of tenant content</li></ul><h2>1.2 Solution Overview</h2><p>The <strong>Power BI Rationalizer</strong>addresses this problem by connecting live to the Power BI REST API and applying a structured analysis framework to every report in selected workspaces. It aggregates usage metrics,
+refresh history,
+user engagement,
+and access control data into a unified dashboard,
+then classifies each report for action.</p><h2>1.3 Key Capabilities</h2><div class="table-wrap"><table><thead><tr><th>Capability</th><th>Description</th></tr></thead><tbody><tr><td><strong>Workspace Rationalizer</strong></td><td>Live analysis of report health across one or multiple workspaces</td></tr><tr><td><strong>Elimination Engine</strong></td><td>Rule-based classification of reports as Eliminate,
+Review,
+or Keep</td></tr><tr><td><strong>Workspace Access Summary</strong></td><td>Displays Admins,
+Members,
+and Viewers per workspace</td></tr><tr><td><strong>Report Owner Detection</strong></td><td>Multi-source priority logic to identify the true report publisher</td></tr><tr><td><strong>Report Metadata Analyzer</strong></td><td>Structural analysis of PBIX files across 11 metadata dimensions</td></tr><tr><td><strong>Complexity Scoring</strong></td><td>Letter-grade complexity assessment based on DAX,
+relationships,
+M queries</td></tr><tr><td><strong>CSV / Excel Export</strong></td><td>Download rationalization results and metadata for stakeholder sharing</td></tr><tr><td><strong>Demo Mode</strong></td><td>Fully functional sample data mode for demonstrations without credentials</td></tr></tbody></table></div>< !-- ═══════════════════════════════════════ SECTION 2 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">2</span>System Architecture</h1><h2>2.1 High-Level Architecture</h2><p>The tool follows a decoupled client-server architecture optimized for high-concurrency,
+asynchronous metadata retrieval from the Power BI REST API.</p><div class="arch-box">┌─────────────────────────────────────────────────────────────────────────┐ │ BROWSER (React/Vite) │ │ ┌──────────────────────┐ ┌────────────────────────────────────┐ │ │ │ Elimination Page │ │ Upload Page │ │ │ │ (Workspace │ │ (PBIX Upload + Metadata Viewer) │ │ │ │ Rationalizer UI) │ │ │ │ │ └──────────┬───────────┘ └──────────────┬─────────────────────┘ │ │ │ │ │ │ └──────────────┬────────────────┘ │ │ │ HTTP (REST + JSON) │ └────────────────────────────┼────────────────────────────────────────────┘ │ ┌────────────────────────────┼────────────────────────────────────────────┐ │ BACKEND (FastAPI / Uvicorn) │ │ ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌─────────────┐ │ │ │ main.py │ │ pbi_client │ │ elimination │ │report_meta │ │ │ │ (Routes) │→ │ .py (API │ │ .py (Rule │ │ data.py │ │ │ │ │ │ Client) │ │ Engine) │ │(PBIX Parser)│ │ │ └─────────────┘ └──────┬───────┘ └──────────────┘ └─────────────┘ │ └─────────────────────────┼────────────────────────────────────────────── ┘ │ HTTPS (Bearer Token) ┌─────────────────────────┼────────────────────────────────────────────── ┐ │ Microsoft Power BI REST API │ │ ┌────────────┐ ┌──────────────┐ ┌────────────┐ ┌──────────────────┐ │ │ │ /groups │ │ /datasets │ │ /reports │ │ /admin/activity │ │ │ │ (Workspaces│ │ (Metadata + │ │ (Admin API │ │ events (Usage │ │ │ │ + Users) │ │ Refresh) │ │ + Owner) │ │ Tracking) │ │ │ └────────────┘ └──────────────┘ └────────────┘ └──────────────────┘ │ └─────────────────────────────────────────────────────────────────────────┘ </div><h2>2.2 Project Structure</h2><pre><code>pbiRationalisation-tool/ ├── backend/ │ ├── main.py # FastAPI entry point,
+all API routes │ ├── pbi_client.py # Power BI REST API client (auth, async fetching) │ ├── elimination.py # Rule engine: evaluation & verdict assignment │ ├── models.py # Pydantic data models │ ├── report_metadata.py # PBIX metadata extraction (11 sheets) │ ├── pbix_parser.py # Low-level PBIX/PBIP JSON parser │ ├── analyser.py # Two-pass clustering engine │ ├── requirements.txt │ ├── .env # Local credentials (not committed to Git) │ └── Dockerfile ├── frontend/ │ ├── src/ │ │ ├── App.jsx # Root component+routing │ │ ├── pages/ │ │ │ ├── EliminationPage.jsx # Workspace Rationalizer │ │ │ └── UploadPage.jsx # PBIX upload+metadata │ │ ├── components/ │ │ │ ├── ReportMetadata.jsx # Excel-style metadata viewer │ │ │ └── UI.jsx # Design system components │ │ ├── hooks/useAnalysis.js # State management+API calls │ │ └── utils/api.js # HTTP helper functions │ ├── index.html │ ├── package.json │ └── vite.config.js └── docker-compose.yml</code></pre><h2>2.3 Technology Stack</h2><div class="table-wrap"><table><thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead><tbody><tr><td>Frontend Framework</td><td>React 18+Vite</td><td>SPA with hot-reload dev server</td></tr><tr><td>UI Rendering</td><td>Recharts</td><td>Bar charts,
+gauge charts,
+responsive containers</td></tr><tr><td>Styling</td><td>Vanilla CSS+CSS Variables</td><td>Design token system,
+animations,
+themes</td></tr><tr><td>Backend Framework</td><td>FastAPI+Uvicorn</td><td>Async REST API,
+OpenAPI docs (Swagger)</td></tr><tr><td>HTTP Client</td><td>httpx (async)</td><td>Concurrent Power BI API calls</td></tr><tr><td>Authentication</td><td>MSAL Python</td><td>Azure AD OAuth2 client credentials flow</td></tr><tr><td>Data Processing</td><td>Pandas</td><td>PBIX metadata transformation and export</td></tr><tr><td>Schema Validation</td><td>Pydantic v2</td><td>Request/response models,
+type enforcement</td></tr><tr><td>PBIX Parsing</td><td>PBIXRay+Custom Parser</td><td>DAX,
+M,
+relationship extraction from PBIX</td></tr><tr><td>Excel Export</td><td>openpyxl</td><td>Multi-sheet Excel generation from metadata</td></tr><tr><td>Containerization</td><td>Docker+Docker Compose</td><td>One-command full-stack deployment</td></tr></tbody></table></div><h2>2.4 Data Flow Diagram — Workspace Analysis</h2><div class="flow"><div class="flow-step"><div class="flow-num">1</div><div class="flow-content"><strong>User Submits Credentials+Workspace Selection</strong><span>Frontend posts Tenant ID,
+Client ID,
+Client Secret,
+and selected workspace IDs to <code>/api/pbi/analyse-workspaces</code></span></div></div><div class="flow-step"><div class="flow-num">2</div><div class="flow-content"><strong>Token Acquisition (Azure AD)</strong><span>Backend calls MSAL to obtain a Bearer Token via client credentials grant. Token is ephemeral — never persisted.</span></div></div><div class="flow-step"><div class="flow-num">3</div><div class="flow-content"><strong>Global Activity Map Pre-Fetch</strong><span>Fetches 30 days of ViewReport activity events using the Admin API,
+building a report_id → {
+    last_accessed,
+    user_count
+}
+
+map. This runs once and is shared across all workspaces for efficiency.</span></div></div><div class="flow-step"><div class="flow-num">4</div><div class="flow-content"><strong>Concurrent Workspace Processing</strong><span>Each workspace is processed in parallel (semaphore: 3 workspaces simultaneously). For each workspace,
+reports and user roles are fetched concurrently via asyncio.gather.</span></div></div><div class="flow-step"><div class="flow-num">5</div><div class="flow-content"><strong>Per-Report Parallel Metadata Fetch</strong><span>For each report,
+dataset details+refresh history+subscriptions are fetched in parallel (semaphore: 10). App-published reports ([App] prefix) are skipped.</span></div></div><div class="flow-step"><div class="flow-num">6</div><div class="flow-content"><strong>Elimination Engine Evaluation</strong><span>Each assembled ReportUsageRecord is passed through the rule engine. Verdicts (Eliminate / Review / Keep) are assigned based on matched rules and confidence scores.</span></div></div><div class="flow-step"><div class="flow-num">7</div><div class="flow-content"><strong>Aggregated Response Returned</strong><span>Results+workspace access summaries are returned as JSON. Frontend renders the interactive dashboard with filters,
+charts,
+and drill-down modals.</span></div></div></div>< !-- ═══════════════════════════════════════ SECTION 3 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">3</span>Authentication & Permissions</h1><h2>3.1 Azure Service Principal Setup</h2><p>The tool authenticates to Power BI using the <strong>OAuth2 Client Credentials</strong>flow via an Azure AD Service Principal. No user login is required;
+
+the application receives a machine-to-machine token.</p><div class="callout info"><strong>Prerequisites</strong>You must register an App in Azure AD and create a Client Secret. The Service Principal must be granted API permissions in the Power BI Admin portal. </div><h4>Step-by-Step Azure AD Registration</h4><ol><li>Navigate to <strong>Azure Active Directory → App registrations → New registration</strong></li><li>Name the app (e.g., <code>PBI-Rationalisation-SP</code>) and set Supported account types to <em>Single tenant</em></li><li>Note the <strong>Application (client) ID</strong>and <strong>Directory (tenant) ID</strong></li><li>Go to <strong>Certificates & secrets → New client secret</strong>. Copy the secret value immediately.</li><li>Go to <strong>Power BI Admin portal → Tenant settings → Developer settings</strong>and enable <em>"Allow
+ service principals to use Power BI APIs"</em></li>
+ <li>Add the Service Principal to a Security Group that is allowed access</li></ol><h2>3.2 Required Permissions Matrix</h2><div class="table-wrap"><table><thead><tr><th>Permission</th><th>API Scope</th><th>Purpose</th><th>Required?</th></tr></thead><tbody><tr><td>Workspace.Read.All</td><td>Power BI</td><td>List workspaces and reports</td><td>✅ Mandatory</td></tr><tr><td>Dataset.Read.All</td><td>Power BI</td><td>Fetch dataset metadata and refresh history</td><td>✅ Mandatory</td></tr><tr><td>Tenant.Read.All</td><td>Power BI Admin</td><td>Access activity logs for usage data (last accessed, user count)</td><td>⚠️ Recommended</td></tr><tr><td>Power BI / Fabric Admin Role</td><td>Admin Portal</td><td>Use Admin API endpoints (returns report <code>createdBy</code> — actual report owner)</td><td>⚠️ Recommended</td></tr><tr><td>Report.Read.All</td><td>Power BI</td><td>Access report subscriptions</td><td>⚠️ Recommended</td></tr></tbody></table></div><div class="callout warning"><strong>Graceful Degradation</strong>If the Admin role is not present,
+the tool will fall back to using the Dataset's <code>configuredBy</code> field as
+ the owner (typically the person who configured the shared dataset, not the report author). Activity events will be unavailable,
+meaning Last Accessed Date and User Count will show as unavailable. </div><h2>3.3 Credential Management</h2><p>Credentials can be provided in two ways:</p><ul><li><strong>Via the UI</strong>— Entered in the Workspace Rationalizer's credential form. They are sent to the
+ backend per-request and <em>never stored server-side</em>.</li><li><strong>Via <code>.env</code>file</strong>— Stored in <code>backend/.env</code>as fallback defaults. This file is excluded from Git via <code>.gitignore</code>.</li></ul><pre><code># backend/.env PBI_TENANT_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx PBI_CLIENT_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx PBI_CLIENT_SECRET=your-secret-value-here</code></pre>< !-- ═══════════════════════════════════════ SECTION 4 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">4</span>Module 1 — Workspace Rationalizer</h1><h2>4.1 Overview & User Flow</h2><p>The Workspace Rationalizer is the primary module of the tool. It provides a governance overview of all reports within selected Power BI workspaces,
+classifying each report for action based on objective usage data.</p><h4>User Flow</h4><ol><li>User enters Azure Service Principal credentials (or uses credentials from <code>.env</code>)</li><li>Clicks <strong>Load Workspaces</strong>— the backend authenticates and returns the list of accessible workspaces</li><li>User selects one or more workspaces from the dropdown</li><li>Clicks <strong>Run Analysis</strong>— the full pipeline executes (takes 30–90 seconds depending on workspace size)</li><li>Results appear as an interactive dashboard with filters,
+charts,
+KPI gauges,
+and a drill-down report table</li><li>User can export results to CSV for stakeholder reporting</li></ol><h2>4.2 Data Fetching Pipeline</h2><p>The backend uses Python's <code>asyncio</code> concurrency model to minimize analysis time, even for large
+ workspaces with hundreds of reports.</p><h4>Key Power BI API Calls (per workspace)</h4><div class="table-wrap"><table><thead><tr><th>Data</th><th>Endpoint</th><th>Notes</th></tr></thead><tbody><tr><td>Report list</td><td><code>GET /admin/groups/ {
+    id
+}
+
+/reports</code></td><td>Admin API — returns <code>createdBy</code>. Falls back to standard endpoint.</td></tr><tr><td>Dataset metadata</td><td><code>GET /groups/ {
+    id
+}
+
+/datasets/ {
+    datasetId
+}
+
+</code></td><td>Provides <code>configuredBy</code>,
+<code>lastUpdate</code>. Falls back to global endpoint.</td></tr><tr><td>Refresh history</td><td><code>GET /groups/ {
+    id
+}
+
+/datasets/ {
+    id
+}
+
+/refreshes?$top=5</code></td><td>Last 5 refresh attempts;
+each is Success/Failed</td></tr><tr><td>Activity events</td><td><code>GET /admin/activityevents</code></td><td>30-day rolling window;
+
+6 days fetched concurrently. Builds usage map.</td></tr><tr><td>Subscriptions</td><td><code>GET /admin/reports/ {
+    id
+}
+
+/subscriptions</code></td><td>Returns subscribers per report for subscription count</td></tr><tr><td>Workspace users</td><td><code>GET /groups/ {
+    id
+}
+
+/users</code></td><td>Returns Admins,
+Members,
+Contributors,
+Viewers</td></tr></tbody></table></div><div class="callout info"><strong>Performance Optimization</strong>The global Activity Map is fetched once and shared across all selected workspaces. Per-report API calls (dataset + refresh + subscriptions) are parallelized with a semaphore of 10 concurrent connections per workspace,
+reducing analysis time by~80% compared to sequential fetching. </div><h2>4.3 The Elimination Engine</h2><p>Defined in <code>backend/elimination.py</code>,
+the engine evaluates each <code>ReportUsageRecord</code>against four independent business rules:</p><div class="table-wrap"><table><thead><tr><th>#</th><th>Rule</th><th>Condition</th><th>Rationale</th></tr></thead><tbody><tr><td>1</td><td>Consecutive Refresh Failures</td><td>Last 5 refreshes all returned "Failed" </td><td>Indicates a broken data source or unmaintained pipeline</td></tr><tr><td>2</td><td>Stale Data</td><td>Last successful refresh date &gt;
+365 days ago</td><td>Report is serving data that is over a year old</td></tr><tr><td>3</td><td>Low Engagement</td><td>Active user count &lt;
+2</td><td>Report is private/experimental with no shared audience</td></tr><tr><td>4</td><td>Zero Usage</td><td>Last accessed date &gt;
+365 days ago</td><td>No one has opened the report in over a year</td></tr></tbody></table></div><h4>Verdict Assignment</h4><div class="table-wrap"><table><thead><tr><th>Rules Triggered</th><th>Verdict</th><th>Confidence Range</th><th>Interpretation</th></tr></thead><tbody><tr><td>3 or more</td><td><span class="badge eliminate">Eliminate</span></td><td>75% – 100%</td><td>Safe candidate for immediate deletion</td></tr><tr><td>1 – 2</td><td><span class="badge review">Review</span></td><td>25% – 50%</td><td>Requires human review before action</td></tr><tr><td>0</td><td><span class="badge keep">Keep</span></td><td>0%</td><td>Active and healthy;
+
+no action needed</td></tr></tbody></table></div><div class="callout warning"><strong>Important: Missing Data Handling</strong>If <code>last_refresh_date</code>or <code>last_accessed_date</code>is <code>null</code>(e.g., due to corporate proxies or insufficient API permissions),
+the corresponding rules are <em>skipped</em>rather than penalising the report. This prevents false positives from permission gaps. </div><h4>Confidence Score Calculation</h4><p>Confidence is calculated as <code>min(rules_matched × 25, 100)</code>. A report matching all 4 rules receives a confidence score of 100%.</p><h2>4.4 Report Owner Detection</h2><p>The Power BI REST API does not expose a single,
+reliable "Owner" field for reports across all API tiers. The tool implements a multi-source priority chain in <code>extract_owner()</code>in <code>pbi_client.py</code>:</p><div class="table-wrap"><table class="priority-row"><thead><tr><th>Priority</th><th>Source</th><th>Field</th><th>Requires</th></tr></thead><tbody><tr><td>1st</td><td>Report (Admin API)</td><td><code>createdBy</code></td><td>Power BI Admin role</td></tr><tr><td>2nd</td><td>Report (Admin API)</td><td><code>modifiedBy</code></td><td>Power BI Admin role</td></tr><tr><td>3rd</td><td>Dataset</td><td><code>configuredBy</code>(with @)</td><td>Standard permissions</td></tr><tr><td>4th</td><td>Dataset</td><td><code>createdBy</code>/ <code>modifiedBy</code>(with @)</td><td>Standard permissions</td></tr><tr><td>5th</td><td>Dataset</td><td><code>configuredBy</code>(display name)</td><td>Standard permissions</td></tr><tr><td>6th</td><td>Dataset</td><td><code>datasourceOwners[0]</code></td><td>Standard permissions</td></tr><tr><td>7th</td><td>Report URL</td><td>User segment from <code>webUrl</code></td><td>None</td></tr><tr><td>Fallback</td><td>—</td><td>Displays "—" </td><td>—</td></tr></tbody></table></div><div class="callout info"><strong>App Report Filtering</strong>Reports published through a Power BI App appear in the Admin API results with an <code>[App]</code>prefix (e.g.,
+    <em>[App] Sales Dashboard</em>). These are automatically excluded from analysis,
+as they are copies of workspace reports and would create duplicates in the results table. </div><h2>4.5 Workspace Access Summary</h2><p>For each analysed workspace,
+the tool fetches all members using <code>GET /groups/ {
+    workspaceId
+}
+
+/users</code>and categorizes them by role:</p><ul><li><strong>Admins</strong>— <code>groupUserAccessRight=="Admin" </code></li><li><strong>Members / Contributors</strong>— <code>groupUserAccessRight</code>in <code>["Member",
+"Contributor"]</code></li><li><strong>Viewers</strong>— <code>groupUserAccessRight=="Viewer" </code></li></ul><p>This data is displayed as a scrollable table in the dashboard's first column, with sticky column headers. It is
+ fetched concurrently alongside the report analysis using <code>asyncio.gather</code>,
+adding zero latency to overall analysis time.</p><h2>4.6 Dashboard & Visualizations</h2><p>After analysis completes,
+the frontend renders a multi-section results dashboard:</p><h4>Row 1 — Summary KPI Cards</h4><ul><li>Total Workspaces Analysed</li><li>Total Unique Data Models</li><li>Total Reports</li><li>Eliminate Count (clickable filter)</li><li>Review Count (clickable filter)</li><li>Keep Count (clickable filter)</li></ul><h4>Row 2 — Gauge Charts (Clickable Filters)</h4><ul><li><strong>Last Refresh &gt;
+90 days</strong>— % of reports not refreshed in 90+days</li><li><strong>Last User Access &gt;
+
+1 year</strong>— % of reports unopened for 365+days</li><li><strong>Combined Stale (Refresh or Access &gt; 90 days)</strong>— union of both conditions</li></ul><h4>Row 3 — 4-Column Analytical Grid</h4><div class="table-wrap"><table><thead><tr><th>Column</th><th>Chart Type</th><th>Interaction</th></tr></thead><tbody><tr><td>Workspace Access Summary</td><td>Scrollable table (Workspace / Admins / Members / Viewers)</td><td>Read-only reference</td></tr><tr><td>Reports by Workspace</td><td>Vertical bar chart</td><td>Click bar to filter table</td></tr><tr><td>Reports by Data Model</td><td>Vertical bar chart</td><td>Click bar to filter table</td></tr><tr><td>Reports by Owner</td><td>Vertical bar chart</td><td>Click bar to filter table</td></tr></tbody></table></div><h4>Row 4 — Additional Charts</h4><ul><li><strong>No. of Users by Report</strong>— identifies high-traffic reports</li><li><strong>Not Refreshed Since</strong>— age buckets (30d / 90d / 180d / 1yr / 2yr+)</li><li><strong>Not Accessed Since</strong>— same age bucket breakdown for access patterns</li></ul><h4>Row 5 — Detailed Report Table</h4><p>Fully filterable and searchable table showing every report with columns: Workspace,
+Report ID,
+Report Name,
+Data Model ID,
+Data Model,
+Owner,
+Verdict,
+Details (drill-down),
+Users,
+Last Refresh,
+Days Since Refresh,
+Last Accessed,
+Days Since Accessed,
+Subscriptions.</p>< !-- ═══════════════════════════════════════ SECTION 5 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">5</span>Module 2 — Report Metadata Analyzer</h1><h2>5.1 Overview</h2><p>The Report Metadata Analyzer allows users to upload one or more <code>.pbix</code>files and receive a deep structural analysis of their content. Unlike the Workspace Rationalizer (which operates on live API data),
+this module parses the PBIX file format directly.</p><p>The analysis is rendered in an <strong>Excel-style tabbed viewer</strong>with 11 metadata sheets,
+full search capability,
+and Excel export.</p><h2>5.2 The 11 Metadata Sheets</h2><div class="table-wrap"><table><thead><tr><th>#</th><th>Sheet Name</th><th>Contents</th></tr></thead><tbody><tr><td>1</td><td>Report Summary</td><td>Complexity grade/score,
+page count,
+visual count,
+DAX measure count,
+table count,
+RLS status,
+incremental refresh status</td></tr><tr><td>2</td><td>Table Analysis</td><td>All tables in the data model — name,
+row count estimate,
+storage mode,
+source type</td></tr><tr><td>3</td><td>Relationships Analysis</td><td>All table relationships — from/to tables and columns,
+cardinality,
+cross-filter direction</td></tr><tr><td>4</td><td>Columns Analysis</td><td>All columns — data type,
+format,
+encoding,
+is-hidden,
+calculated-column expressions</td></tr><tr><td>5</td><td>M Parameters</td><td>Power Query parameters — name,
+type,
+current value</td></tr><tr><td>6</td><td>DAX Tables</td><td>Calculated tables — name and full DAX expression</td></tr><tr><td>7</td><td>Calculated Columns</td><td>Calculated columns — table,
+column name,
+DAX formula,
+data type</td></tr><tr><td>8</td><td>DAX Measures</td><td>All measures — name,
+table,
+DAX expression,
+format string,
+display folder</td></tr><tr><td>9</td><td>Page Summary</td><td>Per-page statistics — direct slicers,
+indirect slicers,
+visual count,
+bookmarks</td></tr><tr><td>10</td><td>Visual Summary</td><td>Per-visual detail — page,
+title,
+visual type,
+field names,
+field types,
+aggregation,
+projection type</td></tr><tr><td>11</td><td>Row-Level Security</td><td>All RLS roles and their DAX filter expressions</td></tr></tbody></table></div><h2>5.3 Complexity Scoring Engine</h2><p>The complexity score is a weighted composite metric that provides an objective measure of how difficult a report would be to understand,
+modify,
+or hand over to another developer.</p><h4>Scoring Factors</h4><div class="table-wrap"><table><thead><tr><th>Factor</th><th>Points</th><th>Rationale</th></tr></thead><tbody><tr><td>Page count (&gt; 10 pages)</td><td>+10</td><td>Large reports are harder to navigate</td></tr><tr><td>Visual count (&gt; 50 visuals)</td><td>+15</td><td>Dense visualizations indicate complexity</td></tr><tr><td>Table count (&gt; 15 tables)</td><td>+15</td><td>Complex data models require domain knowledge</td></tr><tr><td>DAX measure count (&gt; 30)</td><td>+20</td><td>Business logic concentration</td></tr><tr><td>Nested DAX (CALCULATE inside CALCULATE)</td><td>+15 per instance</td><td>Hard to debug and optimize</td></tr><tr><td>M Query steps (&gt; 50 steps)</td><td>+10</td><td>Complex ETL pipelines</td></tr><tr><td>Many-to-many relationships</td><td>+10 per relationship</td><td>Performance risk and ambiguity</td></tr><tr><td>Incremental Refresh enabled</td><td>+5</td><td>Advanced feature requiring careful management</td></tr><tr><td>Row-Level Security defined</td><td>+5</td><td>Access-control complexity</td></tr><tr><td>Bookmarks present</td><td>+5</td><td>State management layer</td></tr></tbody></table></div><h4>Grade Assignment</h4><div class="table-wrap"><table><thead><tr><th>Score</th><th>Grade</th><th>Meaning</th></tr></thead><tbody><tr><td>0 – 25</td><td>A (Low)</td><td>Simple report,
+easy to hand over or decommission</td></tr><tr><td>26 – 50</td><td>B (Moderate)</td><td>Standard complexity,
+typical business report</td></tr><tr><td>51 – 75</td><td>C (High)</td><td>Complex report requiring expert knowledge</td></tr><tr><td>76+</td><td>D (Critical)</td><td>Mission-critical or legacy report requiring specialist review</td></tr></tbody></table></div><h2>5.4 Excel-Style Viewer</h2><p>The metadata is presented in an Excel-inspired UI to make analysts immediately comfortable:</p><ul><li><strong>Dark header bar</strong>with sheet icon,
+record count,
+and in-sheet search</li><li><strong>Sticky column headers</strong>that remain visible while scrolling large datasets</li><li><strong>Tab bar at the bottom</strong>mimicking Excel worksheet tabs — click to switch sheets</li><li><strong>Boolean rendering</strong>— Yes/No values are rendered as ✓ / — for readability</li><li><strong>Formula columns</strong>— DAX and M expressions rendered in monospace font without truncation</li><li><strong>Export to Excel (⬇)</strong>— downloads all 11 sheets as a multi-tab <code>.xlsx</code>file</li></ul>< !-- ═══════════════════════════════════════ SECTION 6 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">6</span>Backend API Reference</h1><h2>6.1 Workspace Endpoints</h2><h3>POST /api/pbi/workspaces</h3><p>Returns all Power BI workspaces accessible to the provided Service Principal.</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#1a3a5c;">Request Body</td></tr><tr><td>tenant_id</td><td>string</td><td>Azure AD Tenant ID</td></tr><tr><td>client_id</td><td>string</td><td>Service Principal Application ID</td></tr><tr><td>client_secret</td><td>string</td><td>Service Principal Client Secret</td></tr><tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#1a3a5c;">Response</td></tr><tr><td>workspaces</td><td>array</td><td>List of {
+    id,
+    name
+}
+
+objects</td></tr></tbody></table></div><h2>6.2 Analysis Endpoints</h2><h3>POST /api/pbi/analyse/ {
+    workspace_id
+}
+
+</h3><p>Runs the full elimination analysis pipeline for a single workspace.</p><h3>POST /api/pbi/analyse-workspaces</h3><p>Analyses multiple workspaces concurrently. This is the primary endpoint used by the UI.</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#1a3a5c;">Request Body</td></tr><tr><td>workspace_ids</td><td>array[string]</td><td>List of workspace GUIDs to analyse</td></tr><tr><td>credentials</td><td>PbiCredentials</td><td>Optional credentials object (uses .env if omitted)</td></tr><tr><td colspan="3" style="background:#f0f4ff;font-weight:700;color:#1a3a5c;">Response</td></tr><tr><td>results</td><td>array[EliminationResult]</td><td>All evaluated reports with verdicts</td></tr><tr><td>total</td><td>integer</td><td>Total number of reports evaluated</td></tr><tr><td>workspace_summaries</td><td>array</td><td>Per-workspace access summary {
+    workspace_id,
+    workspace_name,
+    admins[],
+    members[],
+    viewers[]
+}
+
+</td></tr></tbody></table></div><h2>6.3 Export Endpoints</h2><h3>POST /api/export/csv</h3><p>Accepts an elimination results array and returns a CSV file as a streaming download.</p><h2>6.4 Upload Endpoints</h2><h3>POST /api/upload-pbix</h3><p>Accepts one or more <code>.pbix</code>files as <code>multipart/form-data</code>. Returns a JSON payload containing 11 metadata sheets and the complexity score for each uploaded file.</p><h2>6.5 Data Models (Pydantic)</h2><h4>ReportUsageRecord</h4><pre><code>class ReportUsageRecord(BaseModel): report_id: str report_name: str dataset_name: str owner: str user_ids: List[str] # users with access access_type: str # "Viewer" / "Contributor" / "Owner"
+
+last_refresh_date: Optional[datetime] last_accessed_date: Optional[datetime] num_users: int # unique viewers from activity log refresh_history: List[str] # ["Success",
+"Failed",
+...] — most recent first workspace_id: Optional[str] workspace_name: Optional[str] dataset_id: str num_subscriptions: int subscription_users: List[dict] # [ {
+    "email": str, "displayName": str
+}
+
+]</code></pre><h4>EliminationResult</h4><pre><code>class EliminationResult(BaseModel): report_id: str report_name: str dataset_name: str owner: str verdict: str # "Eliminate" / "Review" / "Keep"
+
+confidence: int # 0–100 rules_matched: List[str] # human-readable reason strings num_users: int last_refresh_date: Optional[datetime] last_accessed_date: Optional[datetime] workspace_id: Optional[str] workspace_name: Optional[str] dataset_id: str num_subscriptions: int subscription_users: List[dict]</code></pre>< !-- ═══════════════════════════════════════ SECTION 7 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">7</span>Power BI REST API Integration</h1><h2>7.1 Endpoints Used</h2><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Method</th><th>Data Retrieved</th><th>API Tier</th></tr></thead><tbody><tr><td><code>/groups</code></td><td>GET</td><td>Workspace list</td><td>Standard</td></tr><tr><td><code>/groups/ {
+    id
+}
+
+/users</code></td><td>GET</td><td>Workspace members+roles</td><td>Standard</td></tr><tr><td><code>/admin/groups/ {
+    id
+}
+
+/reports</code></td><td>GET</td><td>Reports with createdBy (owner)</td><td>Admin</td></tr><tr><td><code>/groups/ {
+    id
+}
+
+/reports</code></td><td>GET</td><td>Reports (fallback, no owner)</td><td>Standard</td></tr><tr><td><code>/groups/ {
+    id
+}
+
+/datasets/ {
+    id
+}
+
+</code></td><td>GET</td><td>Dataset metadata,
+configuredBy</td><td>Standard</td></tr><tr><td><code>/datasets/ {
+    id
+}
+
+</code></td><td>GET</td><td>Global dataset fallback</td><td>Standard</td></tr><tr><td><code>/admin/datasets/ {
+    id
+}
+
+</code></td><td>GET</td><td>Admin dataset (lastRefreshTime fallback)</td><td>Admin</td></tr><tr><td><code>/groups/ {
+    id
+}
+
+/datasets/ {
+    id
+}
+
+/refreshes</code></td><td>GET</td><td>Last 5 refresh attempts</td><td>Standard</td></tr><tr><td><code>/admin/activityevents</code></td><td>GET</td><td>View events (usage tracking)</td><td>Admin</td></tr><tr><td><code>/admin/reports/ {
+    id
+}
+
+/subscriptions</code></td><td>GET</td><td>Report subscriptions+subscribers</td><td>Admin</td></tr></tbody></table></div><h2>7.2 Concurrency Strategy</h2><p>The tool uses <code>asyncio.Semaphore</code>gates at multiple levels to maximise throughput while respecting Power BI API rate limits:</p><ul><li><strong>Activity log fetch</strong>— Semaphore(6): up to 6 calendar days fetched simultaneously</li><li><strong>Per-workspace analysis</strong>— Semaphore(3): up to 3 workspaces processed at once (multi-workspace mode)</li><li><strong>Per-report fetch</strong>— Semaphore(10): up to 10 reports' metadata fetched in parallel per workspace
+ </li></ul><h2>7.3 Retry & Rate Limit Handling</h2><p>All API calls are wrapped in <code>retry_with_backoff()</code>with the following behaviour:</p><ul><li><strong>Network errors</strong>(ConnectTimeout, ReadTimeout, ConnectError, OSError) → Exponential backoff: 1s,
+2s,
+4s for attempts 1-3</li><li><strong>HTTP 429 (Rate Limited)</strong>→ Respects the <code>Retry-After</code>header;
+waits the specified number of seconds before retrying</li><li><strong>HTTP 403/404</strong>→ Treated as non-retryable;
+
+returns graceful fallback (empty list / None / {}) </li><li><strong>Other HTTP errors</strong>→ Non-retryable;
+raises immediately</li></ul>< !-- ═══════════════════════════════════════ SECTION 8 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">8</span>Deployment</h1><h2>8.1 Docker Compose (Recommended)</h2><pre><code># From the project root directory docker-compose up --build # Services: # Frontend: http: //localhost:3000
+# Backend API: http: //localhost:8000
+# Swagger UI: http: //localhost:8000/docs</code></pre>
+
+<h2>8.2 Manual Setup</h2><h4>Backend</h4><pre><code>cd backend # Create and activate virtual environment python -m venv venv venv\Scripts\activate # Windows # source venv/bin/activate # macOS / Linux # Install dependencies pip install -r requirements.txt # Start the API server uvicorn main:app --reload --port 8000</code></pre><h4>Frontend</h4><pre><code>cd frontend npm install npm run dev # Development server: http: //localhost:3000
+# API requests are proxied to http: //localhost:8000</code></pre>
+
+<h2>8.3 Environment Configuration</h2><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>PBI_TENANT_ID</code></td><td>Optional*</td><td>Azure AD Tenant ID</td></tr><tr><td><code>PBI_CLIENT_ID</code></td><td>Optional*</td><td>Service Principal Application (Client) ID</td></tr><tr><td><code>PBI_CLIENT_SECRET</code></td><td>Optional*</td><td>Service Principal Client Secret</td></tr></tbody></table></div><p>*<em>Optional only if credentials are entered via the UI. If neither source is provided,
+authentication will fail.</em></p>< !-- ═══════════════════════════════════════ SECTION 9 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">9</span>Demo / Sample Mode</h1><p>The Workspace Rationalizer includes a fully operational <strong>Sample Data</strong>mode,
+accessible by clicking the <strong>"Use Sample Data" </strong>button. No credentials or Power BI connection are required.</p><h2>9.1 Generated Data Structure</h2><p>The sample data generator creates a realistic multi-workspace dataset with:</p><ul><li><strong>5 workspaces</strong>(Finance, Sales, HR, Marketing, Operations)</li><li><strong>3–8 reports per workspace</strong>with varied names</li><li>Mixed verdicts (Eliminate / Review / Keep) with realistic rule combinations</li><li>Random refresh histories (Success / Failed patterns)</li><li>Randomized activity dates spanning the past 0–730 days</li><li>Realistic owner email addresses</li><li>Workspace access summaries with multiple Admins,
+Members,
+and Viewers per workspace</li></ul><div class="callout success"><strong>Use Case</strong>Demo Mode is ideal for client presentations,
+testing the UI,
+and validating dashboard layout and interactivity without requiring a live Power BI tenant connection. </div>< !-- ═══════════════════════════════════════ SECTION 10 ═══════════════════════════════════════ --><h1 class="section-title"><span class="section-chip">10</span>Known Limitations & Future Roadmap</h1><h2>Known Limitations</h2><div class="table-wrap"><table><thead><tr><th>Limitation</th><th>Root Cause</th><th>Mitigation</th></tr></thead><tbody><tr><td>Activity data unavailable for some reports</td><td>Corporate proxies (e.g., Zscaler) may block <code>/admin/activityevents</code></td><td>Rules 3 & 4 are skipped rather than penalising;
+verdicts remain fair</td></tr><tr><td><code>createdBy</code>empty on pre-2019 reports</td><td>Microsoft does not store owner data for reports created before June 2019</td><td>Falls back through priority chain to dataset owner</td></tr><tr><td>Activity log covers only 30 days</td><td>Power BI Admin API limits activity event history to 30 days per call</td><td>30 days is sufficient to establish "last accessed" for the 1-year rule</td></tr><tr><td>Multi-workspace analysis time</td><td>Each workspace requires many serial API calls even with parallelism</td><td>Shared activity map+aggressive parallelism mitigates this</td></tr><tr><td>No user-level access breakdown per report</td><td>Row-level access data requires additional Admin API scopes</td><td>Workspace-level access is available;
+report-level access is a roadmap item</td></tr></tbody></table></div><h2>Future Roadmap</h2><ul><li><strong>Export Access Summary to Excel</strong>— per-workspace user roster export</li><li><strong>Scheduled analysis</strong>— automated daily run with email summary</li><li><strong>Report-level access matrix</strong>— show which users have access to each specific report</li><li><strong>Cross-workspace duplicate detection</strong>— identify semantically similar reports across workspaces </li><li><strong>Direct deletion integration</strong>— auto-archive Eliminate reports via the Admin DELETE API with confirmation workflow</li><li><strong>Trend tracking</strong>— persist results over time to show improvement in workspace health</li><li><strong>Slack / Teams notifications</strong>— alert workspace admins when high-confidence Eliminate reports are found</li></ul><hr><p style="text-align:center;color:var(--muted);font-size:11px;margin-top:40px;">Power BI Rationalizer — Technical Documentation v1.0 &nbsp;
+|&nbsp;
+Sigmoid Analytics &nbsp;
+|&nbsp;
+April 2026<br>This document is confidential and intended for internal use only. </p></body></html>
